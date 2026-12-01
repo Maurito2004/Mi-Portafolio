@@ -52,4 +52,6 @@ Cada vez que hagas `git push` a `main`, el sitio se actualiza solo.
 - Reemplazar las ilustraciones provisorias de los proyectos por capturas reales (buscá `REEMPLAZAR CON CAPTURA REAL` en `index.html`).
 - Buscar `PENDIENTE` en `index.html` para ver lo que falta completar.
 
-La imagen para compartir (`og:image` y `twitter:image`) usa la URL completa de Netlify, porque LinkedIn y WhatsApp no aceptan rutas relativas. Si cambia el dominio, actualizala en `index.html`.
+El link principal es GitHub Pages: https://maurito2004.github.io/Mi-Portafolio/
+
+La imagen para compartir (`og:image` y `twitter:image`) y el `canonical` usan esa URL completa, porque LinkedIn y WhatsApp no aceptan rutas relativas. Si cambia el dominio, actualizalos en `index.html` y rehacé `assets/img/og.jpg`, que muestra la dirección.
