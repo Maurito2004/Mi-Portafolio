@@ -411,13 +411,19 @@ html { scrollbar-color: var(--border-strong) var(--bg); }
 .project[hidden] { display: none; }
 @media (hover: hover) {
   .project:hover { border-color: var(--accent-line); transform: translateY(-3px); box-shadow: var(--shadow); }
-  .project:hover .project-media svg { transform: scale(1.025); }
+  .project:hover .project-media svg, .project:hover .project-media img { transform: scale(1.025); }
 }
 .project.is-entering { animation: card-in 380ms var(--ease-out) both; }
 @keyframes card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .project-media { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--ph-bg); }
 .project-media svg, .project-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.project-media img { display: block; object-position: center top; }
+.project-media .shot-light { display: none; }
+[data-theme="light"] .project-media .shot-dark { display: none; }
+[data-theme="light"] .project-media .shot-light { display: block; }
+.project-icon { width: 28px; height: 28px; border-radius: 7px; flex: none; }
+.project-title:has(.project-icon) { display: flex; align-items: center; gap: 0.6rem; }
 
 /* Ilustraciones provisorias */
 .ph-bg { fill: var(--ph-bg); }
@@ -606,6 +612,10 @@ html { scrollbar-color: var(--border-strong) var(--bg); }
   font-size: 0.92rem; color: var(--text) !important;
 }
 .modal-content .project-actions { padding-top: 0.5rem; }
+.modal-gallery { display: grid; gap: 1rem; }
+.modal-gallery figure { display: grid; gap: 0.45rem; }
+.modal-gallery img { width: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: var(--ph-bg); }
+.modal-gallery figcaption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); }
 body.has-modal { overflow: hidden; }
 
 /* ---------- Responsive ---------- */
