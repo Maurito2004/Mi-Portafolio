@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es-AR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mauro Matias Mamani · Diseño, Marketing Digital y Soporte IT</title>
+  <meta name="description" content="Portafolio de Mauro Matias Mamani (CABA): diseño gráfico, marketing digital, apps de escritorio de código abierto en Rust y C++, soporte técnico IT y atención al cliente.">
+  <meta name="author" content="Mauro Matias Mamani">
+  <meta name="theme-color" content="#0B0F19">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Mauro Matias Mamani · Portafolio">
+  <meta property="og:description" content="Diseño gráfico, marketing digital, desarrollo de software y soporte técnico IT. Disponible para trabajar, presencial en CABA.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mauro Matias Mamani, portafolio">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mauro Matias Mamani · Portafolio">
+  <meta name="twitter:description" content="Diseño gráfico, marketing digital, desarrollo de software y soporte técnico IT.">
+  <meta name="twitter:image" content="assets/img/og.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Aplica el tema guardado antes de pintar, para evitar el parpadeo -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      var r = document.documentElement;
+      r.classList.add('js');
+      // Respaldo: si main.js no carga, el hero se muestra igual
+      setTimeout(function () { r.classList.add('is-ready'); }, 1500);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Sprite de íconos (trazo uniforme 1.75) -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-1 1.84-1.8 3.62-1.8 3.87 0 4.5 2.4 4.5 5.53v5.77h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7v5.2h-4v-11Z"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L3 9.53l6.22-.9L12 3Z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Principal">
+      <a class="brand" href="#inicio" aria-label="Mauro Matias Mamani, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">MM</span>
+        <span class="brand-name">Mauro Mamani</span>
+      </a>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Cambiar a modo claro" data-theme-toggle>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu" data-menu-toggle>
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="status-chip" data-enter>
+            <span class="status-dot" aria-hidden="true"></span>
+            Disponible para trabajar · Presencial en CABA
+          </p>
+          <h1 class="hero-title" id="hero-title" data-enter>Mauro Matias Mamani</h1>
+          <p class="hero-role" data-enter>
+            <span>Diseño Gráfico &amp; Marketing Digital</span>
+            <span>Desarrollo de Software &amp; Soporte Técnico IT</span>
+            <span>Atención al Cliente</span>
+          </p>
+          <p class="hero-lede" data-enter>
+            Combino creatividad y tecnología: diseño gráfico, marketing digital y modelado 3D por un lado; apps de escritorio de código abierto, programación y soporte técnico de hardware y software por el otro. Y sumo experiencia real atendiendo al público, manejando caja y vendiendo online.
+          </p>
+          <div class="hero-actions" data-enter>
+            <a class="btn btn-primary" href="#proyectos">
+              Ver Proyectos
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <!-- El botón arranca deshabilitado; main.js lo habilita si encuentra assets/cv/CV_Mauro_Mamani.pdf -->
+            <a class="btn btn-ghost is-disabled" data-cv href="assets/cv/CV_Mauro_Mamani.pdf" download aria-disabled="true" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              <span data-cv-label>CV próximamente</span>
+            </a>
+            <ul class="social" aria-label="Redes y contacto">
+              <li><a class="icon-btn" href="https://www.linkedin.com/in/mauro-matias-mamani/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (se abre en otra pestaña)"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+              <li><a class="icon-btn" href="https://github.com/Maurito2004" target="_blank" rel="noopener noreferrer" aria-label="GitHub (se abre en otra pestaña)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+              <li><a class="icon-btn" href="mailto:mauromamani2004@gmail.com" aria-label="Enviar email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="hero-photo" data-enter>
+          <div class="photo-ring">
+            <img src="assets/img/perfil.jpg" alt="Mauro Matias Mamani" width="800" height="800" fetchpriority="high">
+          </div>
+          <figcaption class="photo-caption">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            Parque Chacabuco, CABA, Argentina
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section class="section" id="sobre-mi" aria-labelledby="sobre-title">
+      <div class="container about">
+        <h2 class="section-title" id="sobre-title">Sobre mí</h2>
+        <div class="about-body">
+          <p class="about-lead">Soy Mauro, vivo en Parque Chacabuco y busco mi primer trabajo formal: un lugar donde pueda combinar diseño, tecnología y trato con el cliente.</p>
+          <p>Me formé en cursos de Formación Profesional del GCABA en diseño gráfico, marketing digital, modelado 3D, programación y reparación de celulares. En paralelo desarrollo apps de escritorio de código abierto. La atención al cliente, la caja y las ventas las aprendí atendiendo el kiosco familiar y vendiendo online.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROYECTOS ============ -->
+    <section class="section" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="proyectos-title">Proyectos</h2>
+          <div class="filters" role="group" aria-label="Filtrar proyectos por categoría">
+            <button type="button" class="filter" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter" data-filter="dev" aria-pressed="false">Desarrollo &amp; GitHub</button>
+            <button type="button" class="filter" data-filter="mkt" aria-pressed="false">Marketing &amp; Diseño</button>
+            <button type="button" class="filter" data-filter="it" aria-pressed="false">Soporte IT</button>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+        <div class="projects" data-projects>
+          <!-- Blotta (destacado) -->
+          <article class="project is-featured" data-category="mkt" aria-labelledby="p-blotta">
+            <div class="project-media">
+              <!-- REEMPLAZAR CON CAPTURA REAL: assets/img/proyecto-blotta.jpg (16:10) -->
+              <svg viewBox="0 0 640 400" role="img" aria-label="Ilustración provisoria: maqueta de sitio web">
+                <rect class="ph-bg" width="640" height="400"/>
+                <rect class="ph-line" x="96" y="64" width="448" height="292" rx="12"/>
+                <path class="ph-line" d="M96 96h448"/>
+                <circle class="ph-dot" cx="118" cy="80" r="4"/><circle class="ph-dot" cx="134" cy="80" r="4"/><circle class="ph-dot" cx="150" cy="80" r="4"/>
+                <rect class="ph-accent" x="128" y="128" width="190" height="16" rx="4"/>
+                <rect class="ph-fill" x="128" y="156" width="150" height="10" rx="3"/>
+                <rect class="ph-fill" x="128" y="174" width="170" height="10" rx="3"/>
+                <rect class="ph-accent-soft" x="128" y="204" width="84" height="26" rx="6"/>
+                <rect class="ph-fill" x="346" y="128" width="166" height="110" rx="8"/>
+                <rect class="ph-fill" x="128" y="268" width="118" height="58" rx="6"/><rect class="ph-fill" x="261" y="268" width="118" height="58" rx="6"/><rect class="ph-fill" x="394" y="268" width="118" height="58" rx="6"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" id="p-blotta">Proyecto Empresarial: Blotta Tecnología Alimentaria</h3>
+              <p class="project-meta">Marketing &amp; Diseño · Programa Tu Empleo</p>
+              <p class="project-summary">Lideré el área de Marketing en un proyecto con Fundación Empujar: renovación de identidad visual, estrategia digital en equipo y una propuesta de rediseño web con sitio de prueba.</p>
+              <ul class="badges" aria-label="Herramientas">
+                <li>Liderazgo</li><li>Identidad visual</li><li>Estrategia digital</li><li>HTML/CSS</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-detail="blotta">Ver detalle<span class="sr-only">: Proyecto Blotta</span></button>
+                <a class="btn btn-sm btn-ghost" href="https://blotta-tecnologia-alimentaria.netlify.app/" target="_blank" rel="noopener noreferrer">Ver sitio <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></a>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Maurito2004/blotta-web" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ver en GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Esme (destacado) -->
+          <article class="project is-featured" data-category="dev" aria-labelledby="p-esme">
+            <div class="project-media">
+              <!-- REEMPLAZAR CON CAPTURA REAL: assets/img/proyecto-esme.jpg (16:10) -->
+              <svg viewBox="0 0 640 400" role="img" aria-label="Ilustración provisoria: barra tipo notch sobre un escritorio de Windows">
+                <rect class="ph-bg" width="640" height="400"/>
+                <rect class="ph-notch" x="210" y="40" width="220" height="44" rx="22"/>
+                <circle class="ph-accent" cx="238" cy="62" r="7"/>
+                <rect class="ph-fill-strong" x="254" y="56" width="96" height="12" rx="4"/>
+                <path class="ph-wifi" d="M392 66a12 12 0 0 1 16 0M387 60a20 20 0 0 1 26 0"/>
+                <rect class="ph-line" x="72" y="120" width="496" height="220" rx="10"/>
+                <rect class="ph-fill" x="96" y="148" width="200" height="12" rx="3"/>
+                <rect class="ph-fill" x="96" y="170" width="150" height="12" rx="3"/>
+                <rect class="ph-fill" x="96" y="212" width="448" height="100" rx="8"/>
+                <rect class="ph-fill" x="0" y="370" width="640" height="30"/>
+                <rect class="ph-accent-soft" x="300" y="377" width="40" height="16" rx="4"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" id="p-esme">Esme</h3>
+              <p class="project-meta">Desarrollo &amp; GitHub · Código abierto (MIT)</p>
+              <p class="project-summary">Barra dinámica tipo “notch” para Windows 10/11, hecha en Rust. Alertas de estado Wi-Fi, gestor de tareas rápidas e integración con IA, con unos 4 MB de RAM en reposo.</p>
+              <ul class="badges" aria-label="Tecnologías">
+                <li>Rust</li><li>Windows</li><li>GitHub Actions</li><li>MIT</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-detail="esme">Ver detalle<span class="sr-only">: Esme</span></button>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Maurito2004/Esme" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ver en GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BatteryHub -->
+          <article class="project" data-category="dev" aria-labelledby="p-battery">
+            <div class="project-media">
+              <!-- REEMPLAZAR CON CAPTURA REAL: assets/img/proyecto-batteryhub.jpg (16:10) -->
+              <svg viewBox="0 0 640 400" role="img" aria-label="Ilustración provisoria: indicadores de batería en la barra de tareas">
+                <rect class="ph-bg" width="640" height="400"/>
+                <g transform="translate(150 140)">
+                  <rect class="ph-line" x="0" y="0" width="92" height="44" rx="8"/><rect class="ph-line" x="92" y="14" width="8" height="16" rx="2"/><rect class="ph-accent" x="8" y="8" width="62" height="28" rx="4"/>
+                  <rect class="ph-line" x="130" y="0" width="92" height="44" rx="8"/><rect class="ph-line" x="222" y="14" width="8" height="16" rx="2"/><rect class="ph-accent" x="138" y="8" width="38" height="28" rx="4"/>
+                  <rect class="ph-line" x="260" y="0" width="92" height="44" rx="8"/><rect class="ph-line" x="352" y="14" width="8" height="16" rx="2"/><rect class="ph-accent-soft" x="268" y="8" width="18" height="28" rx="4"/>
+                </g>
+                <rect class="ph-fill" x="0" y="330" width="640" height="70"/>
+                <rect class="ph-accent-soft" x="452" y="350" width="34" height="30" rx="5"/><rect class="ph-accent-soft" x="494" y="350" width="34" height="30" rx="5"/><rect class="ph-accent-soft" x="536" y="350" width="34" height="30" rx="5"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" id="p-battery">BatteryHub</h3>
+              <p class="project-meta">Desarrollo &amp; GitHub · Código abierto (MIT)</p>
+              <p class="project-summary">App de Windows en C++ que muestra en la barra de tareas la batería de mis dispositivos y periféricos inalámbricos.</p>
+              <ul class="badges" aria-label="Tecnologías"><li>C++</li><li>Windows</li><li>MIT</li></ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-detail="battery">Ver detalle<span class="sr-only">: BatteryHub</span></button>
+                <a class="btn btn-sm btn-ghost" href="https://github.com/Maurito2004/BatteryHub" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ver en GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Diseño -->
+          <article class="project" data-category="mkt" aria-labelledby="p-diseno">
+            <div class="project-media">
+              <!-- REEMPLAZAR CON CAPTURA REAL: assets/img/proyecto-diseno.jpg (16:10) -->
+              <svg viewBox="0 0 640 400" role="img" aria-label="Ilustración provisoria: piezas gráficas y un cubo 3D">
+                <rect class="ph-bg" width="640" height="400"/>
+                <rect class="ph-fill" x="96" y="90" width="150" height="190" rx="8" transform="rotate(-6 171 185)"/>
+                <rect class="ph-line" x="210" y="110" width="150" height="190" rx="8"/>
+                <circle class="ph-accent-soft" cx="285" cy="175" r="38"/>
+                <rect class="ph-fill-strong" x="236" y="236" width="98" height="10" rx="3"/><rect class="ph-fill" x="236" y="254" width="70" height="10" rx="3"/>
+                <g class="ph-cube" transform="translate(440 150)">
+                  <path d="M0 30 52 0l52 30-52 30Z"/><path d="M0 30v62l52 30V60Z"/><path d="M104 30v62l-52 30V60Z"/>
+                </g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" id="p-diseno">Diseño Gráfico, Branding &amp; Modelado 3D</h3>
+              <p class="project-meta">Marketing &amp; Diseño</p>
+              <p class="project-summary">Piezas gráficas, contenido para redes sociales y modelos 3D.</p>
+              <ul class="badges" aria-label="Herramientas"><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Canva</li><li>3D</li></ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-detail="diseno">Ver detalle<span class="sr-only">: Diseño gráfico, branding y 3D</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Soporte IT -->
+          <article class="project" data-category="it" aria-labelledby="p-it">
+            <div class="project-media">
+              <!-- REEMPLAZAR CON CAPTURA REAL: assets/img/proyecto-soporte.jpg (16:10) -->
+              <svg viewBox="0 0 640 400" role="img" aria-label="Ilustración provisoria: gabinete de PC y un celular">
+                <rect class="ph-bg" width="640" height="400"/>
+                <rect class="ph-line" x="170" y="80" width="160" height="240" rx="10"/>
+                <rect class="ph-fill" x="190" y="104" width="120" height="70" rx="6"/>
+                <circle class="ph-line" cx="250" cy="236" r="34"/><circle class="ph-accent-soft" cx="250" cy="236" r="12"/>
+                <rect class="ph-accent" x="190" y="290" width="40" height="8" rx="3"/>
+                <rect class="ph-line" x="384" y="140" width="92" height="170" rx="14"/>
+                <rect class="ph-fill" x="396" y="162" width="68" height="118" rx="4"/>
+                <path class="ph-wifi" d="M410 230l14 14 26-30"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" id="p-it">Soporte Técnico IT &amp; Armado de PC</h3>
+              <p class="project-meta">Soporte IT</p>
+              <p class="project-summary">Diagnóstico, armado de PCs a medida, optimización de Windows y reparación de celulares y tablets.</p>
+              <ul class="badges" aria-label="Áreas"><li>Hardware</li><li>Windows</li><li>Celulares</li></ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-open-detail="it">Ver detalle<span class="sr-only">: Soporte técnico IT</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section class="section" id="experiencia" aria-labelledby="exp-title">
+      <div class="container split">
+        <h2 class="section-title" id="exp-title">Experiencia</h2>
+        <ol class="timeline">
+          <li class="tl-item">
+            <p class="tl-date"><time datetime="2022-07">Jul 2022</time> – actualidad</p>
+            <h3 class="tl-title">Vendedor online</h3>
+            <p class="tl-org">Facebook Marketplace</p>
+            <p>Ventas con insignia “Buena calificación” y nivel de respuesta alto: normalmente respondo en menos de una hora. Comunicación con compradores, descripción y fotos de productos y entregas coordinadas en Parque Chacabuco.</p>
+            <div class="rating">
+              <p class="rating-score">
+                <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+                <strong>4,3</strong><span class="sr-only"> de 5 estrellas</span> <span>(16 calificaciones)</span>
+              </p>
+              <p class="rating-label">Lo que más destacan los compradores</p>
+              <ul class="badges"><li>Precio</li><li>Comunicación</li><li>Puntualidad</li><li>Descripción del artículo</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <p class="tl-date"><time datetime="2022-07">Jul 2022</time> – <time datetime="2023-12">Dic 2023</time></p>
+            <h3 class="tl-title">Atención al público y caja</h3>
+            <p class="tl-org">Kiosco familiar</p>
+            <p>Atención directa a clientes, manejo de caja y cobros, reposición y control de mercadería.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
+    <section class="section" id="habilidades" aria-labelledby="hab-title">
+      <div class="container">
+        <h2 class="section-title" id="hab-title">Habilidades</h2>
+        <div class="pillars">
+          <section class="pillar" aria-labelledby="pil-1">
+            <h3 class="pillar-title" id="pil-1">Diseño &amp; Marketing</h3>
+            <ul class="chips">
+              <li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe InDesign</li><li>Canva</li><li>Modelado 3D</li><li>Impresión 3D</li><li>Estrategia Digital</li><li>Métricas</li>
+            </ul>
+          </section>
+          <section class="pillar" aria-labelledby="pil-2">
+            <h3 class="pillar-title" id="pil-2">Tecnología &amp; Desarrollo</h3>
+            <ul class="chips">
+              <li>Rust</li><li>C++</li><li>Programación</li><li>Git/GitHub</li><li>GitHub Actions</li><li>Soporte Técnico Hardware/Software</li><li>Windows</li><li>Paquete Office</li><li>Reparación de celulares y tablets</li>
+            </ul>
+          </section>
+          <section class="pillar" aria-labelledby="pil-3">
+            <h3 class="pillar-title" id="pil-3">Gestión &amp; Atención al Cliente</h3>
+            <ul class="chips">
+              <li>Atención al Público</li><li>Manejo de Caja y Sistemas POS</li><li>Ventas Online</li><li>Liderazgo de Equipo</li><li>Comunicación</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMACIÓN ============ -->
+    <section class="section" id="formacion" aria-labelledby="form-title">
+      <div class="container split">
+        <div>
+          <h2 class="section-title" id="form-title">Formación y certificaciones</h2>
+          <p class="section-note">De la más reciente a la más antigua.</p>
+        </div>
+        <ol class="edu">
+          <li class="edu-item"><span class="edu-year">2026</span><div><h3>Programa Tu Empleo</h3><p>Fundación Empujar</p><ul class="edu-tags"><li>Empleabilidad</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2026</span><div><h3>IA para Todos</h3><p>Buenos Aires Aprende / GCABA · Junio 2026</p><ul class="edu-tags"><li>Inteligencia artificial</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2026</span><div><h3>Finanzas a Mano</h3><p>Banco Galicia y Eidos Global, con aval académico de la UBA</p><ul class="edu-tags"><li>10 h</li><li>Finanzas</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2026</span><div><h3>Manipulación Higiénica de Alimentos</h3><p>Agencia Gubernamental de Control</p><ul class="edu-tags"><li>Alimentos</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2025</span><div><h3>Operador de Herramientas de Marketing Digital</h3><p>CFP N° 29 / GCABA</p><ul class="edu-tags"><li>96 h</li><li>Marketing</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2025</span><div><h3>Diseño Gráfico e Ilustración Digital</h3><p>CFP N° 24 / GCABA · 2.º cuatrimestre</p><ul class="edu-tags"><li>60 h</li><li>Diseño</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2025</span><div><h3>Diseño Gráfico Asistido por Computadoras I</h3><p>CFP N° 29 / GCABA</p><ul class="edu-tags"><li>50 h</li><li>Diseño</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2025</span><div><h3>Diseño Gráfico Asistido por Computadoras III</h3><p>CFP N° 29 / GCABA</p><ul class="edu-tags"><li>50 h</li><li>Diseño</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2025</span><div><h3>Modelado 3D e impresión 3D</h3><p>CFP N° 29 / GCABA</p><ul class="edu-tags"><li>100 h</li><li>3D</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2025</span><div><h3>Técnicas de Programación</h3><p>Agencia de Habilidades para el Futuro / GCABA · Aprobado</p><ul class="edu-tags"><li>Programación</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2024</span><div><h3>Reparador de Teléfonos Celulares y Tablets</h3><p>CFP N° 35 / GCABA · Egreso 9/12/2024</p><ul class="edu-tags"><li>50 h</li><li>Hardware</li></ul></div></li>
+          <li class="edu-item"><span class="edu-year">2023</span><div><h3>Bachiller con orientación en Economía y Administración</h3><p>EC N° 1 D.E. 4 “Joaquín V. González”, CABA · Secundario completo</p><ul class="edu-tags"><li>Secundario</li></ul></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section section-contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="container contact">
+        <div class="contact-info">
+          <h2 class="section-title" id="contacto-title">Hablemos</h2>
+          <p class="contact-lead">Si tenés una búsqueda donde sume diseño, tecnología o atención al cliente, escribime.</p>
+          <div class="email-card">
+            <p class="email-label">Email</p>
+            <p class="email-address">mauromamani2004@gmail.com</p>
+            <button type="button" class="btn btn-sm btn-primary copy-btn" data-copy="mauromamani2004@gmail.com">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>
+              <span data-copy-label>Copiar email</span>
+            </button>
+            <span class="sr-only" aria-live="polite" data-copy-status></span>
+          </div>
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/mauro-matias-mamani/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+            <li><a href="https://github.com/Maurito2004" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" novalidate data-contact-form aria-labelledby="form-heading">
+          <h3 class="form-heading" id="form-heading">Mandame un mensaje</h3>
+          <p class="form-hint">Se abre tu programa de correo con el mensaje listo para enviar.</p>
+          <div class="field">
+            <label for="f-nombre">Nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre">
+            <p class="field-error" id="e-nombre" data-error-for="f-nombre"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+            <p class="field-error" id="e-email" data-error-for="f-email"></p>
+          </div>
+          <div class="field">
+            <label for="f-mensaje">Mensaje</label>
+            <textarea id="f-mensaje" name="mensaje" rows="5" required aria-describedby="e-mensaje"></textarea>
+            <p class="field-error" id="e-mensaje" data-error-for="f-mensaje"></p>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              Enviar por email
+            </button>
+            <button type="button" class="btn btn-ghost" data-copy-message>
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+              <span data-copy-message-label>Copiar mensaje</span>
+            </button>
+          </div>
+          <p class="form-status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> Mauro Matias Mamani · Parque Chacabuco, CABA</p>
+      <a href="#inicio" class="to-top">Volver arriba</a>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL DE DETALLE ============ -->
+  <div class="modal" data-modal hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button type="button" class="icon-btn modal-close" aria-label="Cerrar detalle" data-modal-close>
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="modal-content" data-modal-content></div>
+    </div>
+  </div>
+
+  <!-- Contenido ampliado de cada proyecto -->
+  <template id="detail-blotta">
+    <h2 class="modal-title" id="modal-title">Proyecto Empresarial: Blotta Tecnología Alimentaria</h2>
+    <p class="project-meta">Marketing &amp; Diseño · Programa Tu Empleo (Fundación Empujar)</p>
+    <p>Proyecto desarrollado dentro del Programa Tu Empleo de Fundación Empujar, trabajando en equipo sobre una empresa real.</p>
+    <ul class="modal-list">
+      <li>Liderazgo del área de Marketing del equipo.</li>
+      <li>Renovación de la identidad visual.</li>
+      <li>Propuesta de rediseño web y estrategia digital armada en equipo.</li>
+      <li>Desarrollo de una web de prueba para mostrar la propuesta.</li>
+    </ul>
+    <p class="modal-note">La web es una propuesta de prueba hecha por mí, usada con el visto bueno de Blotta y sin fines de lucro. No es el sitio oficial de la empresa.</p>
+    <div class="project-actions">
+      <a class="btn btn-sm btn-primary" href="https://blotta-tecnologia-alimentaria.netlify.app/" target="_blank" rel="noopener noreferrer">Ver sitio <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></a>
+      <a class="btn btn-sm btn-ghost" href="https://github.com/Maurito2004/blotta-web" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ver en GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>
+    </div>
+  </template>
+
+  <template id="detail-esme">
+    <h2 class="modal-title" id="modal-title">Esme</h2>
+    <p class="project-meta">Desarrollo &amp; GitHub · Rust · Licencia MIT</p>
+    <p>Barra dinámica tipo “notch” para Windows 10/11, hecha en Rust. Es gratis, de código abierto (MIT), sin publicidad ni telemetría.</p>
+    <ul class="modal-list">
+      <li>Alertas de estado Wi-Fi.</li>
+      <li>Gestor de tareas rápidas.</li>
+      <li>Integración con IA.</li>
+      <li>Consumo de ~4 MB de RAM en reposo.</li>
+      <li>Se compila con GitHub Actions y se publica en GitHub Releases.</li>
+    </ul>
+    <div class="project-actions">
+      <a class="btn btn-sm btn-primary" href="https://github.com/Maurito2004/Esme" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ver en GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>
+    </div>
+  </template>
+
+  <template id="detail-battery">
+    <h2 class="modal-title" id="modal-title">BatteryHub</h2>
+    <p class="project-meta">Desarrollo &amp; GitHub · C++ · Licencia MIT</p>
+    <p>App de Windows, hecha en C++, que muestra en la barra de tareas la batería de mis dispositivos y periféricos inalámbricos.</p>
+    <ul class="modal-list">
+      <li>Gratis y de código abierto (MIT).</li>
+      <li>Sin publicidad ni telemetría.</li>
+    </ul>
+    <div class="project-actions">
+      <a class="btn btn-sm btn-primary" href="https://github.com/Maurito2004/BatteryHub" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Ver en GitHub<span class="sr-only"> (se abre en otra pestaña)</span></a>
+    </div>
+  </template>
+
+  <template id="detail-diseno">
+    <h2 class="modal-title" id="modal-title">Diseño Gráfico, Branding &amp; Modelado 3D</h2>
+    <p class="project-meta">Marketing &amp; Diseño</p>
+    <p>Piezas gráficas, contenido para redes sociales y modelos 3D, hechos con Adobe Photoshop, Illustrator, InDesign y Canva.</p>
+    <ul class="modal-list">
+      <li>Piezas gráficas e identidad visual.</li>
+      <li>Contenido para redes sociales.</li>
+      <li>Modelado 3D.</li>
+    </ul>
+    <!-- PENDIENTE: sumar galería con piezas reales (imágenes en assets/img/) -->
+  </template>
+
+  <template id="detail-it">
+    <h2 class="modal-title" id="modal-title">Soporte Técnico IT &amp; Armado de PC</h2>
+    <p class="project-meta">Soporte IT</p>
+    <p>Trabajo práctico de soporte técnico de hardware y software.</p>
+    <ul class="modal-list">
+      <li>Diagnóstico de fallas.</li>
+      <li>Armado de PCs a medida.</li>
+      <li>Optimización de Windows.</li>
+      <li>Reparación de celulares y tablets.</li>
+    </ul>
+    <!-- PENDIENTE: sumar fotos de armados o reparaciones (assets/img/) -->
+  </template>
+</body>
+</html>

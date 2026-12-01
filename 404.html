@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · Mauro Matias Mamani</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0F19">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F19'/%3E%3Cpath d='M14 46V19l9 15 9-15v27M36 46V19l7 12 7-12v27' fill='none' stroke='%2338BDF8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@600;700&display=swap">
+  <!-- Estilos en línea: GitHub Pages sirve este archivo en cualquier ruta, así que no depende de rutas relativas -->
+  <style>
+    :root { color-scheme: dark; --bg:#0B0F19; --surface:#111827; --border:rgba(148,163,184,.14); --text:#F8FAFC; --text-2:#94A3B8; --accent:#38BDF8; }
+    [data-theme="light"] { color-scheme: light; --bg:#F6F8FB; --surface:#fff; --border:rgba(15,23,42,.1); --text:#0B1220; --text-2:#475569; --accent:#0369A1; }
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100svh; display: grid; place-items: center; padding: 2rem; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none;
+      background: radial-gradient(50% 50% at 50% 35%, rgba(56,189,248,.10), transparent 70%),
+        linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px) 0 0/56px 56px,
+        linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px) 0 0/56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%); }
+    main { position: relative; max-width: 34rem; text-align: center; }
+    .code { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: .9rem; }
+    h1 { margin-top: .75rem; font-family: "Space Grotesk", sans-serif; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -.03em; }
+    p { margin-top: 1rem; color: var(--text-2); }
+    a { display: inline-flex; align-items: center; gap: .5rem; margin-top: 2rem; min-height: 46px; padding: 0 1.25rem; border-radius: 10px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; transition: transform .16s cubic-bezier(.16,1,.3,1); }
+    a:active { transform: scale(.97); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    ::selection { background: var(--accent); color: var(--bg); }
+  </style>
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+  </script>
+</head>
+<body>
+  <main>
+    <p class="code">Error 404</p>
+    <h1>Esta página no existe</h1>
+    <p>Puede que el enlace esté mal escrito o que la página se haya movido. El portafolio sigue en su lugar.</p>
+    <a href="./" data-home>Volver al inicio</a>
+  </main>
+  <script>
+    // Encuentra la raíz del sitio, esté en usuario.github.io o en un subdirectorio
+    (function () {
+      var link = document.querySelector('[data-home]');
+      var seg = location.pathname.split('/').filter(Boolean)[0];
+      if (!seg || !window.fetch || location.protocol === 'file:') { link.href = '/'; return; }
+      fetch('/' + seg + '/css/styles.css', { method: 'HEAD' })
+        .then(function (r) { link.href = r.ok ? '/' + seg + '/' : '/'; })
+        .catch(function () { link.href = '/'; });
+    })();
+  </script>
+</body>
+</html>
