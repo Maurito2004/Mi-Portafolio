@@ -313,4 +313,26 @@
       });
     }
   }
+
+  /* ---------- Aparición al hacer scroll ---------- */
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    var ITEMS = '.project, .tl-item, .edu-item, .pillar';
+    var targets = $$(ITEMS);
+    $$('.section .container > *').forEach(function (el) {
+      if (!el.matches(ITEMS) && !el.querySelector(ITEMS) && !el.matches('.sr-only')) targets.push(el);
+    });
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        reveal.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return targets.indexOf(c) !== -1; });
+      el.style.setProperty('--d', String(Math.min(sibs.indexOf(el), 5)));
+      el.classList.add('reveal');
+      reveal.observe(el);
+    });
+  }
 })();

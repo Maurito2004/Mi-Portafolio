@@ -50,7 +50,6 @@ Cada vez que hagas `git push` a `main`, el sitio se actualiza solo.
 
 - Subir el CV a `assets/cv/CV_Mauro_Mamani.pdf` (sin DNI ni fecha de nacimiento).
 - Reemplazar las ilustraciones provisorias de los proyectos por capturas reales (buscá `REEMPLAZAR CON CAPTURA REAL` en `index.html`).
-- Reemplazar `assets/img/og.png` por una imagen final para compartir.
 - Buscar `PENDIENTE` en `index.html` para ver lo que falta completar.
 
-Las imágenes de Open Graph usan ruta relativa para que funcione en cualquier carpeta. Si querés que LinkedIn la tome siempre bien, cuando tengas la URL final cambiá `assets/img/og.png` por la URL completa (por ejemplo `https://maurito2004.github.io/assets/img/og.png`) en las etiquetas `og:image` y `twitter:image`.
+La imagen para compartir (`og:image` y `twitter:image`) usa la URL completa de Netlify, porque LinkedIn y WhatsApp no aceptan rutas relativas. Si cambia el dominio, actualizala en `index.html`.

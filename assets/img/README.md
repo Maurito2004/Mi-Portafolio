@@ -3,7 +3,7 @@
 | Archivo | Para qué | Tamaño recomendado |
 |---|---|---|
 | `perfil.jpg` | Foto de perfil del inicio (se muestra circular) | 800 × 800 px, JPG |
-| `og.png` | Imagen al compartir el link en LinkedIn, WhatsApp, etc. (hoy es un placeholder) | 1200 × 630 px, PNG |
+| `og.jpg` | Imagen al compartir el link en LinkedIn, WhatsApp, etc. | 1200 × 630 px, JPG |
 | `favicon.svg` | Ícono de la pestaña | SVG |
 
 ## Capturas de proyectos
