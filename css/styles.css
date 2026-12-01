@@ -624,6 +624,8 @@ html { scrollbar-color: var(--border-strong) var(--bg); }
 .modal-gallery { display: grid; gap: 1rem; }
 .modal-gallery.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .modal-gallery.is-grid img { width: 100%; }
+.modal-subtitle { font-size: 1.05rem; font-weight: 600; margin-top: 0.5rem; }
+@media (max-width: 480px) { .modal-gallery.is-grid { grid-template-columns: 1fr; } }
 .modal-gallery figure { display: grid; gap: 0.45rem; }
 .modal-gallery img { width: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: var(--ph-bg); }
 .modal-gallery figcaption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); }
