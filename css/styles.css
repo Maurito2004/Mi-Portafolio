@@ -400,6 +400,15 @@ html { scrollbar-color: var(--border-strong) var(--bg); }
 .project { grid-column: span 2; }
 .project.is-featured { grid-column: span 3; }
 .projects.is-filtered .project { grid-column: span 3; }
+@media (min-width: 961px) {
+  .projects.is-filtered[data-count="3"] .project { grid-column: span 2; }
+  .projects:not(.is-filtered) .project.is-wide,
+  .projects.is-filtered[data-count="1"] .project.is-wide { grid-column: span 6; flex-direction: row; }
+  .projects:not(.is-filtered) .project.is-wide .project-media,
+  .projects.is-filtered[data-count="1"] .project.is-wide .project-media { flex: 0 0 50%; border-bottom: 0; border-right: 1px solid var(--border); }
+  .projects:not(.is-filtered) .project.is-wide .project-body,
+  .projects.is-filtered[data-count="1"] .project.is-wide .project-body { justify-content: center; }
+}
 
 .project {
   display: flex; flex-direction: column;
@@ -613,6 +622,8 @@ html { scrollbar-color: var(--border-strong) var(--bg); }
 }
 .modal-content .project-actions { padding-top: 0.5rem; }
 .modal-gallery { display: grid; gap: 1rem; }
+.modal-gallery.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.modal-gallery.is-grid img { width: 100%; }
 .modal-gallery figure { display: grid; gap: 0.45rem; }
 .modal-gallery img { width: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: var(--ph-bg); }
 .modal-gallery figcaption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); }

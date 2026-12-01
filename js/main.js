@@ -139,6 +139,7 @@
         }
       });
       grid.classList.toggle('is-filtered', f !== 'all');
+      grid.setAttribute('data-count', String(shown));
       if (status) status.textContent = shown === 1 ? 'Se muestra 1 proyecto.' : 'Se muestran ' + shown + ' proyectos.';
     });
   });
