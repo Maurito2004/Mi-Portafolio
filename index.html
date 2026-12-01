@@ -42,7 +42,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <!-- Las fuentes cargan sin bloquear el primer pintado; mientras tanto se ve la fuente del sistema -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -141,7 +143,7 @@
 
         <figure class="hero-photo" data-enter>
           <div class="photo-ring">
-            <img src="assets/img/perfil.jpg" alt="Mauro Matias Mamani" width="800" height="800" fetchpriority="high">
+            <img src="assets/img/perfil.webp" srcset="assets/img/perfil-340.webp 340w, assets/img/perfil.webp 680w" sizes="(max-width: 640px) 120px, 340px" alt="Mauro Matias Mamani" width="680" height="680" fetchpriority="high" decoding="async">
           </div>
           <figcaption class="photo-caption">
             <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
@@ -180,8 +182,8 @@
           <!-- Blotta (destacado) -->
           <article class="project is-featured" data-category="mkt" aria-labelledby="p-blotta">
             <div class="project-media">
-              <img class="shot-dark" src="assets/img/proyectos/blotta-dark.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Captura de la web de prueba de Blotta en modo oscuro: portada con el título «Soluciones en maquinaria para tu producción».">
-              <img class="shot-light" src="assets/img/proyectos/blotta-light.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Captura de la web de prueba de Blotta en modo claro: portada con el título «Soluciones en maquinaria para tu producción».">
+              <img class="shot-dark" src="assets/img/proyectos/blotta-dark.webp" srcset="assets/img/proyectos/blotta-dark-640.webp 640w, assets/img/proyectos/blotta-dark.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 560px" width="1280" height="800" loading="lazy" decoding="async" alt="Captura de la web de prueba de Blotta en modo oscuro: portada con el título «Soluciones en maquinaria para tu producción».">
+              <img class="shot-light" src="assets/img/proyectos/blotta-light.webp" srcset="assets/img/proyectos/blotta-light-640.webp 640w, assets/img/proyectos/blotta-light.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 560px" width="1280" height="800" loading="lazy" decoding="async" alt="Captura de la web de prueba de Blotta en modo claro: portada con el título «Soluciones en maquinaria para tu producción».">
             </div>
             <div class="project-body">
               <h3 class="project-title" id="p-blotta">Proyecto Empresarial: Blotta Tecnología Alimentaria</h3>
@@ -201,7 +203,7 @@
           <!-- Esme (destacado) -->
           <article class="project is-featured" data-category="dev" aria-labelledby="p-esme">
             <div class="project-media">
-              <img src="assets/img/proyectos/esme.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Esme en Windows: el notch expandido con la hora y la fecha, la ventana de ajustes y el ícono de la app.">
+              <img src="assets/img/proyectos/esme.webp" srcset="assets/img/proyectos/esme-640.webp 640w, assets/img/proyectos/esme.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 560px" width="1280" height="800" loading="lazy" decoding="async" alt="Esme en Windows: el notch expandido con la hora y la fecha, la ventana de ajustes y el ícono de la app.">
             </div>
             <div class="project-body">
               <h3 class="project-title" id="p-esme"><img class="project-icon" src="assets/img/proyectos/esme-icono.webp" width="28" height="28" alt="">Esme</h3>
@@ -220,7 +222,7 @@
           <!-- Haru -->
           <article class="project" data-category="mkt" aria-labelledby="p-haru">
             <div class="project-media">
-              <img src="assets/img/proyectos/haru.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Haru, Hogar de la Repostería: el díptico abierto, el logo de la marca y su paleta de colores.">
+              <img src="assets/img/proyectos/haru.webp" srcset="assets/img/proyectos/haru-640.webp 640w, assets/img/proyectos/haru.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 560px" width="1280" height="800" loading="lazy" decoding="async" alt="Haru, Hogar de la Repostería: el díptico abierto, el logo de la marca y su paleta de colores.">
             </div>
             <div class="project-body">
               <h3 class="project-title" id="p-haru">Haru · Hogar de la Repostería</h3>
@@ -236,7 +238,7 @@
           <!-- BatteryHub -->
           <article class="project" data-category="dev" aria-labelledby="p-battery">
             <div class="project-media">
-              <img src="assets/img/proyectos/battery.webp" width="1280" height="800" loading="lazy" decoding="async" alt="BatteryHub: ventana de dispositivos con el nivel de batería del teclado y el mouse, variantes de los indicadores y la barra de tareas con los porcentajes.">
+              <img src="assets/img/proyectos/battery.webp" srcset="assets/img/proyectos/battery-640.webp 640w, assets/img/proyectos/battery.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 560px" width="1280" height="800" loading="lazy" decoding="async" alt="BatteryHub: ventana de dispositivos con el nivel de batería del teclado y el mouse, variantes de los indicadores y la barra de tareas con los porcentajes.">
             </div>
             <div class="project-body">
               <h3 class="project-title" id="p-battery"><img class="project-icon" src="assets/img/proyectos/battery-icono.png" width="28" height="28" alt="">BatteryHub</h3>
@@ -253,7 +255,7 @@
           <!-- Modelado 3D -->
           <article class="project" data-category="mkt" aria-labelledby="p-3d">
             <div class="project-media">
-              <img src="assets/img/proyectos/soporte-3d.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Soporte para celular impreso en 3D: vista de frente con una máscara en relieve en la base y vista trasera con una araña en relieve y las letras M y H.">
+              <img src="assets/img/proyectos/soporte-3d.webp" srcset="assets/img/proyectos/soporte-3d-640.webp 640w, assets/img/proyectos/soporte-3d.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 560px" width="1280" height="800" loading="lazy" decoding="async" alt="Soporte para celular impreso en 3D: vista de frente con una máscara en relieve en la base y vista trasera con una araña en relieve y las letras M y H.">
             </div>
             <div class="project-body">
               <h3 class="project-title" id="p-3d">Soporte para celular en 3D</h3>
@@ -269,7 +271,7 @@
           <!-- Soporte IT -->
           <article class="project is-wide" data-category="it" aria-labelledby="p-it">
             <div class="project-media">
-              <img src="assets/img/proyectos/pc.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Mi PC armada por mí: el setup con dos monitores en 2025 y el gabinete blanco con ventiladores RGB en 2026.">
+              <img src="assets/img/proyectos/pc.webp" srcset="assets/img/proyectos/pc-640.webp 640w, assets/img/proyectos/pc.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 560px" width="1280" height="800" loading="lazy" decoding="async" alt="Mi PC armada por mí: el setup con dos monitores en 2026 y el gabinete blanco con ventiladores RGB.">
             </div>
             <div class="project-body">
               <h3 class="project-title" id="p-it">Armado de PC &amp; Soporte Técnico IT</h3>
@@ -550,8 +552,9 @@
     <h2 class="modal-title" id="modal-title">Armado de PC &amp; Soporte Técnico IT</h2>
     <p class="project-meta">Soporte IT</p>
     <div class="modal-gallery is-grid">
-      <figure><img src="assets/img/proyectos/pc-setup-2025.webp" width="1280" height="960" decoding="async" alt="Mi setup en 2025: dos monitores, teclado mecánico y el gabinete con ventiladores RGB."><figcaption>Mi setup · 2025</figcaption></figure>
-      <figure><img src="assets/img/proyectos/pc-2026.webp" width="960" height="1280" decoding="async" alt="Mi PC en 2026: gabinete blanco con vidrio lateral, placa de video y ventiladores RGB."><figcaption>Armada por mí · 2026</figcaption></figure>
+      <figure><img src="assets/img/proyectos/pc-setup-2026.webp" width="1280" height="960" decoding="async" alt="Mi setup en 2026: dos monitores, teclado mecánico y el gabinete con ventiladores RGB."><figcaption>Mi setup · 2026</figcaption></figure>
+      <figure class="is-tall"><img src="assets/img/proyectos/pc-2026.webp" width="960" height="1280" decoding="async" alt="Mi PC en 2026: gabinete blanco con vidrio lateral, placa de video y ventiladores RGB."><figcaption>Armada por mí</figcaption></figure>
+      <figure><img src="assets/img/proyectos/pc-setup-2025.webp" width="1280" height="960" decoding="async" alt="Mi setup en 2025, antes de los cambios: dos monitores y el gabinete con ventiladores RGB."><figcaption>Antes · setup 2025</figcaption></figure>
     </div>
     <p>Armar computadoras es lo que más me apasiona. Armé mi PC yo solo y le hago el mantenimiento, las mejoras y las reparaciones.</p>
     <ul class="modal-list">

@@ -631,12 +631,13 @@ html { scrollbar-color: var(--border-strong) var(--bg); }
 }
 .modal-content .project-actions { padding-top: 0.5rem; }
 .modal-gallery { display: grid; gap: 1rem; }
-.modal-gallery.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.modal-gallery.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
 .modal-gallery.is-grid img { width: 100%; }
 .btn-whatsapp { margin-top: 1rem; align-self: flex-start; }
 .modal-subtitle { font-size: 1.05rem; font-weight: 600; margin-top: 0.5rem; }
-@media (max-width: 480px) { .modal-gallery.is-grid { grid-template-columns: 1fr; } }
-.modal-gallery figure { display: grid; gap: 0.45rem; }
+.modal-gallery.is-grid .is-tall { grid-column: 2; grid-row: span 2; }
+@media (max-width: 480px) { .modal-gallery.is-grid { grid-template-columns: 1fr; } .modal-gallery.is-grid .is-tall { grid-column: auto; grid-row: auto; } }
+.modal-gallery figure { display: grid; gap: 0.45rem; align-content: start; }
 .modal-gallery img { width: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: var(--ph-bg); }
 .modal-gallery figcaption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); }
 body.has-modal { overflow: hidden; }
